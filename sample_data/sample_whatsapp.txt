@@ -1,0 +1,16 @@
+WhatsApp Chat Export — SAMPLE DATA (anonymised for demo purposes)
+
+15/03/2024, 10:23 - Ramesh Sharma: Hello, mujhe 2 shaft bearing chahiye aur 1 flat pulley
+15/03/2024, 10:24 - Business: Ji Ramesh bhai, kaunsa size?
+15/03/2024, 10:25 - Ramesh Sharma: Bearing 6205, pulley 6 inch
+15/03/2024, 10:26 - Business: Rate hai ₹2200 bearing, ₹2300 pulley. Total ₹4500
+15/03/2024, 10:27 - Ramesh Sharma: Ok bhaijaan confirm. Address same hai Bhilwara wala
+
+16/03/2024, 14:05 - Priya Textiles: Bhai 50 meter cotton fabric chahiye white color
+16/03/2024, 14:06 - Business: Aaj evening tak bata dete hain availability
+16/03/2024, 14:07 - Priya Textiles: Theek hai, urgent hai kal tak chahiye
+16/03/2024, 14:10 - Business: Available hai. ₹180/meter, total ₹9000
+
+17/03/2024, 09:15 - Kumar And Co: Industrial belt ka quote chahiye 3 inch 5 foot
+17/03/2024, 09:18 - Business: Model number do, exact quote denge
+17/03/2024, 09:20 - Kumar And Co: B-38 hai hamara
