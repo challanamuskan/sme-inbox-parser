@@ -1,8 +1,10 @@
-# 📬 SME Inbox Parser
+# SME Inbox Parser
 
-> Turn your WhatsApp chats, Gmail threads, and website leads into clean, structured CRM data — in one command.
+> Turn WhatsApp chats, Gmail threads, and website leads into clean, structured CRM data — in one command.
 
-[![Python](https://img.shields.io/badge/Python-3.11-blue?style=flat-square&logo=python)](https://python.org)
+[![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
+[![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io)
+[![Gmail API](https://img.shields.io/badge/Gmail_API-EA4335?style=flat-square&logo=gmail&logoColor=white)](https://developers.google.com/gmail)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 [![Built for India](https://img.shields.io/badge/Built%20for-Indian%20SMEs%20🇮🇳-orange?style=flat-square)](https://challanamuskan.github.io/sme-tools)
 
@@ -10,36 +12,49 @@
 
 ---
 
-## 🇮🇳 Built for Indian SMEs
+## What This Is
 
-Every Indian small business runs on WhatsApp orders, Gmail inquiries, and website contact forms — scattered across 3 inboxes. This tool unifies all three into one clean CSV or Google Sheet, ready for your CRM, accountant, or sales team.
+Every Indian SME runs on WhatsApp orders, Gmail inquiries, and website contact forms — scattered across 3 inboxes. This tool unifies all three into one clean CSV or Google Sheet, ready for your CRM, accountant, or sales team.
 
 **No subscriptions. No SaaS. Just Python.**
 
 ---
 
-## ✨ What It Parses
+## Features
 
-| Source | Extracts |
-|--------|----------|
-| 📱 **WhatsApp** `.txt` export | Customer name, phone, order items, quantities, amounts, dates |
-| 📧 **Gmail** threads | Sender name, email, order/inquiry text, date, thread ID |
-| 🌐 **Website** contact form CSV | Name, phone, email, message, timestamp |
-
-**Unified output:** one CSV with columns:
-`source · customer_name · phone · email · order_details · amount · date · raw_message`
+- **WhatsApp Parser** — iOS/Android chat exports; extracts name, phone, order items, quantities, amounts, dates; handles 12h/24h timestamps and Business API exports
+- **Gmail Parser** — OAuth2 thread parsing; extracts sender, email, order/inquiry text, thread ID
+- **Website Leads Parser** — Contact form CSV ingestion; unified output format
+- **Merge All Sources** — One command to combine all three into a deduplicated CSV
+- **Streamlit UI** — Drag-and-drop web interface; no CLI needed
+- **Google Sheets Export** — Push unified leads directly to a Sheet for your CRM or accountant
 
 ---
 
-## ⚡ Quick Start
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Language | Python 3.11 |
+| UI | Streamlit |
+| Gmail | Gmail API (OAuth 2.0) |
+| Export | CSV + Google Sheets (gspread) |
+| OCR / Parsing | Regex + custom parser per source |
+| Deployment | Streamlit Community Cloud / local |
+
+---
+
+## Quick Start
 
 ```bash
+git clone https://github.com/challanamuskan/sme-inbox-parser
+cd sme-inbox-parser
 pip install -r requirements.txt
 
 # Parse WhatsApp export
 python cli.py whatsapp "WhatsApp Chat.txt" --output orders.csv
 
-# Parse Gmail (requires credentials.json — see docs/)
+# Parse Gmail (requires credentials.json)
 python cli.py gmail --query "subject:order" --output leads.csv
 
 # Parse website leads CSV
@@ -49,14 +64,14 @@ python cli.py website contact_form.csv --output crm.csv
 python cli.py all --whatsapp "chat.txt" --website "leads.csv" --output unified.csv
 ```
 
-Or use the **Streamlit drag-and-drop UI**:
+Or use the Streamlit drag-and-drop UI:
 ```bash
 streamlit run streamlit_app/app.py
 ```
 
 ---
 
-## 📊 Sample Output
+## Sample Output
 
 | source | customer_name | phone | order_details | amount | date |
 |--------|--------------|-------|---------------|--------|------|
@@ -66,56 +81,29 @@ streamlit run streamlit_app/app.py
 
 ---
 
-## 🗂️ Project Structure
+## Key Results
 
-```
-sme-inbox-parser/
-├── cli.py                      # Command-line interface
-├── streamlit_app/
-│   └── app.py                  # Drag-and-drop web UI
-├── parsers/
-│   ├── base.py                 # Abstract parser + ParsedRecord dataclass
-│   ├── whatsapp_parser.py      # WhatsApp .txt export parser
-│   ├── gmail_parser.py         # Gmail API thread parser (OAuth 2.0)
-│   └── website_parser.py       # Website CSV / webhook parser
-├── exporters/
-│   ├── csv_exporter.py         # Clean CSV output + deduplication
-│   └── sheets_exporter.py      # Google Sheets push
-├── sample_data/
-│   ├── sample_whatsapp.txt     # Anonymised WhatsApp export
-│   └── sample_website.csv      # Website leads CSV
-├── tests/
-│   └── test_parsers.py
-└── requirements.txt
-```
+- Unifies 3 scattered inboxes into one CRM-ready CSV in seconds
+- Saves hours of manual copy-pasting per week for SME sales teams
+- 100% local execution — customer data never leaves your machine
+- Used as lead ingestion layer for [Satyam Tex Fabb CRM](https://satyamtexfab-crm.streamlit.app) workflows
 
 ---
 
-## 🔧 WhatsApp Export Formats Supported
+## Privacy
 
-- iOS and Android chat exports
-- 12-hour and 24-hour timestamps
-- Media omitted markers handled
-- Business API chat exports
+All parsing runs 100% locally — your data never leaves your machine.
 
 ---
 
-## 🔐 Privacy First
+## Related
 
-All parsing runs **100% locally** — your data never leaves your machine.
-
----
-
-## 🤝 Part of SME Tools
-
-- 🏪 **[indian-sme-crm-template](https://github.com/challanamuskan/indian-sme-crm-template)** — Full CRM with live demo
-- 📬 **[sme-inbox-parser](https://github.com/challanamuskan/sme-inbox-parser)** ← you are here
-- 📋 **[awesome-indian-sme-tools](https://github.com/challanamuskan/awesome-indian-sme-tools)** — curated toolkit
+- **[indian-sme-crm-template](https://github.com/challanamuskan/indian-sme-crm-template)** — Full CRM with live demo
+- **[shree-tex-fabb-crm](https://github.com/challanamuskan/shree-tex-fabb-crm)** — Production CRM on Supabase PostgreSQL
+- **[awesome-indian-sme-tools](https://github.com/challanamuskan/awesome-indian-sme-tools)** — Curated toolkit for Indian SME builders
 
 ---
-
-## 📄 License
 
 MIT — free for commercial use.
 
-*If this saves you hours of copy-pasting, star ⭐ the repo.*
+[Portfolio](https://muskanchallana.vercel.app) · [LinkedIn](https://www.linkedin.com/in/muskan-challana-408234163/) · [Email](mailto:cmuskan2068@gmail.com) · [GitHub](https://github.com/challanamuskan)
